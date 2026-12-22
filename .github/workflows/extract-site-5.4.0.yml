@@ -22,7 +22,8 @@ jobs:
           SRC=/tmp/site
           if [ ! -f "$SRC/index.html" ]; then SRC=$(dirname "$(find /tmp/site -name index.html | head -n1)"); fi
           echo "SRC=$SRC"
-          for f in index.html styles.css app.js translations.js manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png apple-touch-icon.png; do test -f "$SRC/$f"; cp "$SRC/$f" "$f"; done
+          test -f "$SRC/index.html"
+          git ls-files | while read -r f; do case "$f" in CNAME|nnc-5.4.0-site.zip|.github/*) ;; *) rm -f "$f";; esac; done
           for f in "$SRC"/*; do if [ -f "$f" ]; then cp "$f" "$(basename "$f")"; fi; done
           cp /tmp/CNAME.bak CNAME
           cat CNAME
