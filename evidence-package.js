@@ -1,4 +1,4 @@
-/* No Network Cause 5.5.0 — Lote 1 integração ILS ↔ NNC: pacote de evidência 1.0 */
+/* No Network Cause — Lote 1 integração ILS ↔ NNC: pacote de evidência 1.0 */
 (()=>{'use strict';
 // Validação do pacote de evidência ILS ↔ NNC (schema 1.0) — tudo-ou-nada.
 function validateEvidencePackage(pkg, byteSize) {
@@ -149,7 +149,7 @@ function exportReturn(caseId){
  const pkg=JSON.parse(JSON.stringify(data.tickets[idx].evidence_package));
  pkg.package_id=(crypto&&crypto.randomUUID)?crypto.randomUUID():'pkg-'+Date.now();
  pkg.created_at=new Date().toISOString();
- pkg.origin={system:'nnc',version:'5.5.0'};
+ pkg.origin={system:'nnc',version:(globalThis.NNC_VERSION||'')};
  pkg.diagnosis={probable_cause:cause,confidence:conf||null,
   evidence_refs:[...pkg.measurements.map(m=>m.id),...pkg.field_checks.map(c=>c.id)],
   recommended_action:action,diagnosed_at:new Date().toISOString(),diagnosed_by:'nnc'};
