@@ -1,0 +1,38 @@
+name: Extract site 5.4.0
+on:
+  push:
+    branches: [portfoliolimavirtual]
+    paths: ['.github/workflows/extract-site-5.4.0.yml']
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: portfoliolimavirtual
+      - name: Extract and publish
+        run: |
+          set -e
+          cp CNAME /tmp/CNAME.bak
+          cat /tmp/CNAME.bak
+          unzip -o nnc-5.4.0-site.zip -d /tmp/site
+          find /tmp/site -maxdepth 3 -type f | sort
+          SRC=/tmp/site
+          if [ ! -f "$SRC/index.html" ]; then SRC=$(dirname "$(find /tmp/site -name index.html | head -n1)"); fi
+          echo "SRC=$SRC"
+          for f in index.html styles.css app.js translations.js manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png apple-touch-icon.png; do test -f "$SRC/$f"; cp "$SRC/$f" "$f"; done
+          for f in "$SRC"/*; do if [ -f "$f" ]; then cp "$f" "$(basename "$f")"; fi; done
+          cp /tmp/CNAME.bak CNAME
+          cat CNAME
+          grep -i '<title>' index.html
+          grep -i '<title>.*5\.4\.0' index.html
+          rm -f nnc-5.4.0-site.zip .github/workflows/extract-site-5.4.0.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Publica NNC 5.4.0'
+          git push origin portfoliolimavirtual
