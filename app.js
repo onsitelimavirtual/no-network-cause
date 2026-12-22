@@ -12,7 +12,7 @@ async function syncObservatoryEvent(event){
  try{
   const s=JSON.parse(localStorage.getItem(AUTH_KEY)||'null');
   if(!s?.access_token||!s?.user?.id)return false;
-  const body={user_id:s.user.id,source_event_id:String(event.id??event.timestamp),source_system:'no-network-cause-5.4.0',event_type:String(event.event_type||'event').slice(0,60),result:String(event.result||'unknown').slice(0,40),latency_ms:Number.isFinite(event.latency_ms)?Math.max(0,Math.round(event.latency_ms)):null,network_type:event.network_type?String(event.network_type).slice(0,60):null,occurred_at:event.timestamp||now()};
+  const body={user_id:s.user.id,source_event_id:String(event.id??event.timestamp),source_system:'no-network-cause-5.4.1',event_type:String(event.event_type||'event').slice(0,60),result:String(event.result||'unknown').slice(0,40),latency_ms:Number.isFinite(event.latency_ms)?Math.max(0,Math.round(event.latency_ms)):null,network_type:event.network_type?String(event.network_type).slice(0,60):null,occurred_at:event.timestamp||now()};
   const response=await fetch(SUPABASE.url+'/rest/v1/connectivity_observatory_events',{method:'POST',headers:{apikey:SUPABASE.key,Authorization:'Bearer '+s.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});
   if(response.ok||response.status===409)return true;
   return false;
