@@ -1,0 +1,19 @@
+{
+  "name": "No Network Cause 5.1.0 — Inteligência de Dados",
+  "short_name": "No Network Cause",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#071b31",
+  "lang": "pt-BR",
+  "description": "Diagnóstico baseado em evidências, monitoramento híbrido e inteligência analítica de conectividade.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
